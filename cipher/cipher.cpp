@@ -59,7 +59,6 @@ int main(int argc, char* argv[]) {
                 new CryptoPP::StreamTransformationFilter(enc,
                     new CryptoPP::StringSink(ciphertext)));
 
-            // Записываем в выходной файл: соль + IV + шифротекст
             std::ofstream out(output_file, std::ios::binary);
             if (!out) throw std::runtime_error("Не удалось создать выходной файл");
             out.write(reinterpret_cast<const char*>(salt), sizeof(salt));
@@ -83,7 +82,6 @@ int main(int argc, char* argv[]) {
                 throw std::runtime_error("Файл слишком мал или поврежден");
             }
 
-            // Извлекаем соль и IV
             std::memcpy(salt, file_data.data(), sizeof(salt));
             std::memcpy(iv, file_data.data() + sizeof(salt), sizeof(iv));
 

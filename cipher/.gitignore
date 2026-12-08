@@ -12,3 +12,4 @@ decrypt
 *.bin
 *.hex
 decrypted*.txt
+cipher
