@@ -1,15 +1,14 @@
 CXX = g++
-
 CXXFLAGS = -std=c++17 -O2 -Wall
 LDFLAGS = -lcryptopp
 
-all: encrypt decrypt
+TARGET = cipher
+SRCS = cipher.cpp
 
-encrypt: encrypt.cpp
-	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+all: $(TARGET)
 
-decrypt: decrypt.cpp
+$(TARGET): $(SRCS)
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
 
 clean:
-	rm -f encrypt decrypt *.o
+	rm -f $(TARGET) *.o *.bin *.hex 
